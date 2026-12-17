@@ -1,0 +1,37 @@
+# Copy to ./paperlens.yaml or ~/.paperlens/config.yaml and edit.
+# Everything shown is the default; delete what you don't change.
+data_dir: ~/.paperlens
+
+llm:
+  backend: ollama          # ollama | openai | anthropic | echo
+  model: qwen3:8b          # try gemma3:12b or llama3.1:8b; bigger = better reviews, slower
+  host: http://localhost:11434
+  num_ctx: 16384           # raise to 32768 if your RAM/VRAM allows: longer papers fit whole
+  temperature: 0.2
+  max_tokens: 2048
+  think: false
+  # anthropic backend (online; needs ANTHROPIC_API_KEY)
+  anthropic_model: claude-sonnet-5-5
+  # openai-compatible backend (LM Studio / vLLM / llama.cpp server)
+  openai_base_url: http://localhost:1234/v1
+  openai_model: local-model
+  openai_api_key: not-needed
+
+embed:
+  backend: ollama          # ollama | st | bm25
+  model: nomic-embed-text  # ollama embedding model
+  st_model: BAAI/bge-small-en-v1.5   # or a fine-tuned folder, e.g. models/bge-small-tooling
+  batch_size: 32
+
+retrieval:
+  k: 8
+  hybrid: true             # dense + BM25 via reciprocal rank fusion
+  exclude_references: true
+
+chunking:
+  chunk_words: 220
+  overlap_words: 40
+
+analysis:
+  digest_chars: 40000      # paper text per whole-paper prompt; ~num_ctx*2.5
+  quiz_questions: 5

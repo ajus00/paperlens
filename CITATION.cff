@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+type: software
+title: "PaperLens"
+abstract: "Offline-first research-paper analysis: retrieval-augmented question answering over a PDF corpus with page citations, structured breakdowns, critical peer-review style assessments, quizzes with grading and cross-paper comparison. Runs on a local LLM through Ollama with hybrid dense + BM25 retrieval, and includes a measured pipeline for domain-adapting the embedding model."
+authors:
+  - family-names: "Menon"
+    given-names: "Aju Sukumaran"
+    affiliation: "Jönköping University"
+    orcid: "https://orcid.org/0000-0002-5480-6048"
+version: "0.1.0"
+date-released: "2026-12-17"
+license: "MIT"
+repository-code: "https://github.com/ajus00/paperlens"
+url: "https://ajumenon.com/paperlens/"
+keywords:
+  - research papers
+  - retrieval-augmented generation
+  - local LLM
+  - Ollama
+  - literature review
+  - embedding fine-tuning

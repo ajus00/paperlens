@@ -1,0 +1,35 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "paperlens"
+version = "0.1.0"
+description = "Offline-first research paper analysis: RAG Q&A with page citations, structured breakdowns, critical reviews, quizzes, cross-paper comparison."
+readme = "README.md"
+license = {text = "MIT"}
+authors = [{name = "Aju Sukumaran Menon"}]
+requires-python = ">=3.10"
+keywords = ["research papers", "RAG", "Ollama", "local LLM", "literature review"]
+dependencies = [
+  "pymupdf>=1.24",
+  "numpy>=1.24",
+  "pyyaml>=6",
+  "requests>=2.31",
+  "streamlit>=1.35",
+]
+
+[project.urls]
+Homepage = "https://ajumenon.com/paperlens/"
+Repository = "https://github.com/ajus00/paperlens"
+
+[project.optional-dependencies]
+finetune = ["sentence-transformers>=3.0", "torch>=2.1"]
+anthropic = ["anthropic>=0.40"]
+dev = ["pytest>=8"]
+
+[project.scripts]
+paperlens = "paperlens.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["paperlens*", "finetune*"]
