@@ -46,7 +46,19 @@ PDF ──pymupdf──▶ pages ──clean/dehyphenate/strip headers──▶ 
 Storage is a single SQLite file (`~/.paperlens/paperlens.db`): papers, chunks, vectors (tagged with the
 embedder identity, so switching models triggers a clean reindex), cached analyses.
 
-## Install (while you still have internet)
+## Desktop app (no Python needed)
+
+Grab the build for your OS from the [latest release](https://github.com/ajus00/paperlens/releases/latest)
+(`PaperLens-windows.zip`, `PaperLens-macos-arm64.zip`, `PaperLens-linux.zip`), unzip, double-click.
+It still needs [Ollama](https://ollama.com/download) installed — the app checks, pulls the two models on
+first run with a progress bar, then opens the UI in your browser. The binaries are unsigned: Windows
+SmartScreen → *More info → Run anyway*; macOS → right-click → *Open*.
+
+The binaries are produced by `.github/workflows/build.yml` on GitHub's Windows/macOS/Linux runners with
+PyInstaller (`build_tools/build_app.py`) and smoke-tested there against a fake Ollama before release.
+They are the Streamlit app + CLI engine; the fine-tuning scripts stay source-only (they need PyTorch).
+
+## Install from source (while you still have internet)
 
 ```bash
 git clone <this folder>  &&  cd paperlens
@@ -187,6 +199,8 @@ paperlens/
   analyze.py     ask / breakdown / review / quiz / grade / compare / related
   cli.py
 app.py           Streamlit UI
+launcher.py      desktop entry point: checks Ollama, pulls models, starts the UI
+build_tools/     PyInstaller build, packaging, smoke test, icons
 finetune/        make_pairs.py · train.py · eval.py
 scripts/setup_offline.sh
 tests/           pytest suite, synthetic PDFs, fake Ollama server
